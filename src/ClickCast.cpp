@@ -3578,9 +3578,9 @@ namespace ClickCast
             return;
         }
 
-        // Hook AttackBlockHandler::ProcessButton (vtable slot 4). Use the concrete
-        // VTABLE_AttackBlockHandler offset array — AttackBlockHandler has no own VTABLE
-        // member and would otherwise resolve to the base HeldStateHandler vtable.
+        // Hook AttackBlockHandler::ProcessButton. The vtable slot changes from 4 to 6
+        // starting with runtime 1.7.99. Use the concrete VTABLE_AttackBlockHandler
+        // offset array because AttackBlockHandler has no own VTABLE member.
         REL::Relocation<std::uintptr_t> vtblAttack{ RE::VTABLE_AttackBlockHandler[0] };
         g_originalProcessButton = vtblAttack.write_vfunc(
             REL::Module::IsAtLeast(SKSE::RUNTIME_SSE_1_7_99) ? 0x6 : 0x4,
@@ -3602,8 +3602,8 @@ namespace ClickCast
 
         g_installed = true;
 
-        spdlog::info("[cc] install: hooked AttackBlockHandler::ProcessButton (vtbl 4) + "
-                     "PlayerCharacter::Update (vtbl 0xAD) + PlayerControls InputEvent sink (vtbl 1)");
+        spdlog::info("[cc] install: hooked AttackBlockHandler::ProcessButton + "
+            "PlayerCharacter::Update (vtbl 0xAD) + PlayerControls InputEvent sink (vtbl 1)");
 
         // first attempt at kDataLoaded. The player's animation graph may not
         // exist yet here, which is fine — TickAnimSinkRegistration retries every 5 s from the
