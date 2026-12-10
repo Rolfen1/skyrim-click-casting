@@ -149,4 +149,4 @@ The distributed plugin is licensed under **GPL-3.0-or-later**. See [LICENSE](LIC
 
 The original MIT license and attribution from the upstream project are preserved in [LICENSE-MIT](LICENSE-MIT). Original MIT-licensed portions retain their original license.
 
-CommonLibSSE-NG's additional licensing terms are documented in its [`COPYING`](external/CommonLibSSE-NG/COPYING) and [`EXCEPTIONS.md`](external/CommonLibSSE-NG/EXCEPTIONS.md) files. These terms include the Modding Exception and the GPL-3.0 Linking Exception with Corresponding Source requirements.
+CommonLibSSE-NG's additional licensing terms are documented in its [`COPYING`](https://github.com/alandtse/CommonLibSSE-NG/blob/2dde70e8bdf9890bbd5e648966c7d2c24e83092f/COPYING) and [`EXCEPTIONS.md`](https://github.com/alandtse/CommonLibSSE-NG/blob/2dde70e8bdf9890bbd5e648966c7d2c24e83092f/EXCEPTIONS.md) files. These terms include the Modding Exception and the GPL-3.0 Linking Exception with Corresponding Source requirements.
