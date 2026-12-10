@@ -4,6 +4,10 @@ An SKSE64 plugin for Skyrim SE/AE that turns charge-and-release actions into sin
 
 Click LMB/RMB as normal — the plugin holds the charge for you and releases the moment the action is ready. Fire-and-forget spells, scrolls and staves are click-cast, and bows can auto-fire the instant they reach full draw. Concentration spells (Flames etc.) are deliberately untouched and behave exactly as vanilla.
 
+This is an unofficial update maintained by Rolfen1.
+Modified for compatibility with Skyrim AE 1.7.104.0.
+Modifications copyright (c) 2026 Rolfen1.
+
 **Nexus Mods page:** https://www.nexusmods.com/skyrimspecialedition/mods/185317
 
 ## Features
