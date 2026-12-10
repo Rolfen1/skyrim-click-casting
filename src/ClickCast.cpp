@@ -3582,7 +3582,9 @@ namespace ClickCast
         // VTABLE_AttackBlockHandler offset array — AttackBlockHandler has no own VTABLE
         // member and would otherwise resolve to the base HeldStateHandler vtable.
         REL::Relocation<std::uintptr_t> vtblAttack{ RE::VTABLE_AttackBlockHandler[0] };
-        g_originalProcessButton = vtblAttack.write_vfunc(0x4, &ProcessButton_Hook);
+        g_originalProcessButton = vtblAttack.write_vfunc(
+            REL::Module::IsAtLeast(SKSE::RUNTIME_SSE_1_7_99) ? 0x6 : 0x4,
+            &ProcessButton_Hook);
 
         // Per-frame driver: hook PlayerCharacter::Update (Actor vtable index 0xAD,
         // RE\A\Actor.h:367; VTABLE_PlayerCharacter[0], RE\Offsets_VTABLE.h:2231). Polls

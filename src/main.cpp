@@ -17,6 +17,22 @@
 #endif
 #include <ShlObj.h>
 
+SKSE_PLUGIN_VERSION = []() constexpr {
+    SKSE::PluginVersionData versionData;
+
+    versionData.PluginVersion(REL::Version{ 2, 0, 0, 0 });
+    versionData.PluginName("Auto-Shot Click-Casting");
+    versionData.AuthorName("AkaiRin");
+
+    versionData.UsesAddressLibrary();
+    versionData.UsesUpdatedStructs();
+
+    versionData.versionIndependenceEx |=
+        SKSE::PluginVersionData::kVersionIndependentEx_AddressLibraryV5;
+
+    return versionData;
+    }();
+
 namespace {
     void SetupLog() {
         wchar_t*   buffer{ nullptr };
@@ -35,8 +51,7 @@ namespace {
         std::error_code ec;
         std::filesystem::create_directories(logsFolder, ec);
 
-        auto pluginName = SKSE::PluginDeclaration::GetSingleton()->GetName();
-        auto logFilePath = logsFolder / std::format("{}.log", pluginName);
+        auto logFilePath = logsFolder / "Auto-Shot Click-Casting.log";
         auto fileLoggerPtr = std::make_shared<spdlog::sinks::basic_file_sink_mt>(logFilePath.string(), true);
         auto loggerPtr = std::make_shared<spdlog::logger>("global", std::move(fileLoggerPtr));
         spdlog::set_default_logger(std::move(loggerPtr));
